@@ -1,6 +1,6 @@
 [package]
 name = "armature-cqrs"
-version = "0.1.4"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
@@ -12,7 +12,7 @@ keywords = ["cqrs", "command", "query", "event-sourcing"]
 categories = ["web-programming", "data-structures"]
 
 [dependencies]
-armature-events = { version = "0.3" }
+armature-events = { version = "0.4" }
 tokio = { version = "1.53", features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }
 async-trait = "0.1"
 serde = { version = "1.0", features = ["derive"] }
@@ -24,8 +24,5 @@ dashmap = "6.2"
 [dev-dependencies]
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
 tokio-test = "0.4"
-# Only for the tests' `Event` impl: the published `armature-events` 0.3 trait
-# returns `chrono::DateTime<Utc>` from `timestamp()`. Drop this once
-# `armature-events` is released on `time`.
-chrono = { version = "0.4", default-features = false }
+time = { version = "0.3.47", default-features = false }
 
