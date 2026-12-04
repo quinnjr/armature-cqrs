@@ -2,7 +2,7 @@
 name = "armature-cqrs"
 version = "0.1.4"
 edition = "2024"
-rust-version = "1.94.1"
+rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
 repository = "https://github.com/quinnjr/armature-cqrs"
@@ -13,7 +13,6 @@ categories = ["web-programming", "data-structures"]
 
 [dependencies]
 armature-events = { version = "0.3" }
-armature-eventsourcing = { version = "0.3" }
 tokio = { version = "1.53", features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }
 async-trait = "0.1"
 serde = { version = "1.0", features = ["derive"] }
