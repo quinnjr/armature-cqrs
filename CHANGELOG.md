@@ -9,6 +9,18 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
+### Changed
+
+- Requires `armature-events` 0.4.
+- **Breaking:** removed the `chrono` dependency (`chrono` is unmaintained, RUSTSEC-2026-0543). `armature-cqrs` has no chrono-typed API of its own, but it now requires `armature-events` 0.4, whose `Event::timestamp()` returns `time::OffsetDateTime` instead of `chrono::DateTime<Utc>`; update your `Event` impls accordingly. `chrono` is no longer pulled in through this crate.
+- Raised the MSRV to Rust 1.100 (`rust-version = "1.100"`); the CI MSRV job now checks on 1.100.0.
+
+### Removed
+
+- Dropped the unused dependency `armature-eventsourcing`.
+
 ## [0.1.4] - 2026-10-29
 
 ### Changed

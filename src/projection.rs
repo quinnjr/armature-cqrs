@@ -129,7 +129,6 @@ impl<E: Event, P: Projection> EventHandler<E> for ProjectionEventHandler<P> {
 mod tests {
     use super::*;
     use armature_events::EventMetadata;
-    use chrono::Utc;
     use std::any::Any;
     use std::sync::atomic::{AtomicU32, Ordering};
     use uuid::Uuid;
@@ -148,7 +147,7 @@ mod tests {
             self.metadata.id
         }
 
-        fn timestamp(&self) -> chrono::DateTime<Utc> {
+        fn timestamp(&self) -> time::OffsetDateTime {
             self.metadata.timestamp
         }
 
