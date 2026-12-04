@@ -18,11 +18,14 @@ async-trait = "0.1"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 uuid = { version = "1.26", features = ["v4"] }
-chrono = { version = "0.4", features = ["serde"] }
 thiserror = "2.0"
 dashmap = "6.2"
 
 [dev-dependencies]
 cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
 tokio-test = "0.4"
+# Only for the tests' `Event` impl: the published `armature-events` 0.3 trait
+# returns `chrono::DateTime<Utc>` from `timestamp()`. Drop this once
+# `armature-events` is released on `time`.
+chrono = { version = "0.4", default-features = false }
 

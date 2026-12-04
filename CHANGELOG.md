@@ -11,6 +11,7 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ### Changed
 
+- Removed the `chrono` dependency (`chrono` is unmaintained, RUSTSEC-2026-0543). No public API used it, so nothing changes for users. It remains a dev-dependency only, because the tests implement the published `armature-events` 0.3 `Event` trait, whose `timestamp()` still returns `chrono::DateTime<Utc>`; it goes once `armature-events` is released on `time`. Until then `chrono` is still pulled in transitively through `armature-events`.
 - Raised the MSRV to Rust 1.100 (`rust-version = "1.100"`); the CI MSRV job now checks on 1.100.0.
 
 ### Removed
